@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const GUARDS = join(dirname(fileURLToPath(import.meta.url)), 'guards.mjs');
 const root = mkdtempSync(join(tmpdir(), 'llm-wiki-test-'));
 
-for (const d of ['raw', 'wiki', 'scripts']) mkdirSync(join(root, d));
+for (const d of ['raw', 'raw/articles', 'raw/attachments', 'wiki', 'scripts']) mkdirSync(join(root, d));
 writeFileSync(join(root, 'CLAUDE.md'), '');
 writeFileSync(join(root, 'scripts', 'preflight.sh'), '');
 
@@ -47,8 +47,17 @@ const setStamp = (secondsAgo) =>
   writeFileSync(join(root, '.preflight-ok'), String(Math.floor(Date.now() / 1000) - secondsAgo));
 
 // ── write: raw/ is immutable ──────────────────────────────────────────────────
-assert.equal(run('write', p('raw', 'a.md')), 2, 'write to raw/ must block');
+assert.equal(run('write', p('raw', 'a.md')), 2, 'write to raw/ root must block');
 assert.equal(run('write', p('raw', 'deep', 'a.md')), 2, 'nested raw/ must block');
+assert.equal(run('write', p('raw', 'attachments', 'a.pdf')), 2, 'original documents must block');
+assert.equal(run('write', p('raw', 'attachments', 'a.md')), 2, 'any file in attachments/ must block');
+
+// raw/articles/ takes ingested markdown only. ingest saves sources here and
+// compile flips their compiled: flag; blocking it (as 3.13.0 did) broke ingest.
+assert.equal(run('write', p('raw', 'articles', 'a.md')), 0, 'ingest article must allow');
+assert.equal(run('write', p('raw', 'articles', 'fcom', 'ch1.md')), 0, 'per-document subfolder must allow');
+assert.equal(run('write', p('raw', 'articles', 'extract.py')), 2, 'helper script in articles/ must block');
+assert.equal(run('write', p('raw', 'articles', 'meta.json')), 2, 'non-markdown in articles/ must block');
 
 // The bug this file exists for: the old guards took a python3 branch that failed
 // silently on Windows, so every payload fell through as "allow".
@@ -74,6 +83,7 @@ assert.equal(run('read', p('wiki', 'a.pdf')), 0, 'pdf outside raw/ must allow');
 // Exit 2 alone is not enough: Claude Code only relays stderr back to the model,
 // so guidance written to stdout is dropped and the block reads as an empty error.
 assert.match(blockText('write', p('raw', 'a.md')), /immutable/, 'raw/ block must explain itself');
+assert.match(blockText('write', p('raw', 'articles', 'x.py')), /wiki root/, 'script block must say where helpers go');
 assert.match(blockText('read', p('raw', 'a.pdf')), /pdftotext/, 'read block must name the tool to use');
 
 // ── never guard outside a wiki ────────────────────────────────────────────────

@@ -14,7 +14,7 @@ Templates used by `operations/init.md`. Apply verbatim, substituting `<name>` wi
             .claudeignore blocks discovery; this instruction covers explicit reads.
 
 ## Directory Layout
-- raw/              -- immutable source drops. Never edit files here.
+- raw/              -- source drops. Only `ingest` writes raw/articles/ (and `compile` its compiled: flag); never edit raw/attachments/.
 - raw/articles/     -- text source documents (articles, papers, transcripts).
 - raw/attachments/  -- images and binary attachments.
 - wiki/             -- LLM-owned pages. You have full write access here.

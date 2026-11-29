@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // PreToolUse guards for llm-wiki. One node process per tool call.
 //   node guards.mjs read    — blocks Read on binary docs in a wiki's raw/
-//   node guards.mjs write   — blocks writes to raw/, and writes to wiki/ before preflight
+//   node guards.mjs write   — blocks writes to raw/ (except markdown in raw/articles/),
+//                             and writes to wiki/ before preflight
 // Tool input JSON on stdin. Exit 2 blocks the call; anything else allows.
 // Set LLM_WIKI_DISABLE_GUARDS=true to disable.
 //
@@ -62,8 +63,20 @@ function main() {
     );
   }
 
-  // ── write: raw/ is immutable ────────────────────────────────────────────────
-  if (slashed.includes('/raw/') && findUp(parent, isWikiRoot)) {
+  // ── write: raw/ originals are immutable; raw/articles/ takes markdown ───────
+  // ingest writes extracted sources to raw/articles/ and compile sets their
+  // compiled: flag there, so that subtree must stay writable — markdown only.
+  const wikiRoot = slashed.includes('/raw/') ? findUp(parent, isWikiRoot) : '';
+  if (wikiRoot) {
+    const rel = slashed.slice(wikiRoot.replace(/\\/g, '/').length + 1);
+    if (rel.startsWith('raw/articles/')) {
+      if (name.toLowerCase().endsWith('.md')) return;
+      block(
+        `[llm-wiki:guard] Write blocked: ${name} — raw/articles/ holds source markdown only.`,
+        'Put helper scripts and temp files at the wiki root, and delete them after use.',
+        'See references/anti-patterns.md §DO NOT write scripts or temp files into raw/articles/',
+      );
+    }
     block(
       `[llm-wiki:guard] Write blocked: ${name} is inside wiki raw/ which is immutable.`,
       'raw/ is a source drop zone — LLM-owned content belongs in wiki/ instead.',

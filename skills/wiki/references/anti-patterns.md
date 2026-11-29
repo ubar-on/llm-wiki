@@ -12,11 +12,11 @@ These apply to every operation. Per-operation anti-patterns live inline in each 
 
 ---
 
-## DO NOT write into `raw/`
+## DO NOT write into `raw/` outside `raw/articles/`
 
-**Why it fails:** `raw/` is immutable per wiki schema (defined in each wiki's `CLAUDE.md`). LLM-generated content written there bypasses the ingest audit trail and corrupts the source record. A PreToolUse hook will block this in a future phase.
+**Why it fails:** `raw/attachments/` holds the original documents, and they are immutable. LLM-generated content written anywhere in `raw/` bypasses the ingest audit trail and corrupts the source record. The PreToolUse guard blocks Write/Edit everywhere in `raw/` except markdown files in `raw/articles/`.
 
-**Instead:** Write all LLM-generated content to `wiki/`. Sources enter `raw/` only via the `ingest` operation.
+**Instead:** Write all LLM-generated content to `wiki/`. `raw/articles/` is written only by `ingest` (extracted source text) and `compile` (the `compiled:` flag).
 
 ---
 
