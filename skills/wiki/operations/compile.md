@@ -95,7 +95,7 @@ Compiled <source-titles>. Created/updated M pages.
 ### 6. Git commit
 If `GIT=true` from the READY line:
 ```bash
-git -C ${VAULT_ROOT} add "${WIKI_SUBDIR}/<wiki-name>/" && git -C ${VAULT_ROOT} commit -m "compile: <summary>"
+cd "<ROOT>" && git add -A -- . && git commit -m "compile: <summary>" -- .
 ```
 
 ### 7. Sync embeddings

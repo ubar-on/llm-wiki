@@ -82,7 +82,7 @@ Build a link graph: for each `[[wikilink]]` on each page, record the edge (sourc
 ### 7. Git commit
 If `GIT=true` from the READY line:
 ```bash
-git -C ${VAULT_ROOT} commit -am "lint: YYYY-MM-DD"
+cd "<ROOT>" && git add -A -- . && git commit -m "lint: YYYY-MM-DD" -- .
 ```
 
 `[llm-wiki:lint] DONE`

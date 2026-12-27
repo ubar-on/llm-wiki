@@ -109,11 +109,13 @@ The vault is `${LLM_WIKI_VAULT:-$HOME/ObsidianVault}/${LLM_WIKI_SUBDIR:-03-Resou
 
 ## Git
 
-```bash
-WIKI_GIT="${LLM_WIKI_GIT:-true}"
-```
+Commit only when the READY line says `GIT=true`. If `GIT=false`, skip all git steps silently; `log.md` still records every operation.
 
-If `LLM_WIKI_GIT=false`: skip all git commit steps silently. `log.md` still records every operation.
+Each operation commits its own wiki and nothing else in the repository:
+```bash
+cd "<ROOT>" && git add -A -- . && git commit -m "<op>: <summary>" -- .
+```
+Keep the final `-- .`. Without it, git also commits files staged for other wikis. Never use `git commit -a`.
 
 ---
 

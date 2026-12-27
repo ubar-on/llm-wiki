@@ -87,7 +87,7 @@ Copy templates from `references/init-templates.md`, substituting `<name>` throug
 ### 8. Git commit
 If `GIT=true` from the READY line:
 ```bash
-git -C ${VAULT_ROOT} add "${WIKI_SUBDIR}/<name>/" && git -C ${VAULT_ROOT} commit -m "init: <name> wiki"
+cd "<ROOT>" && git add -A -- . && git commit -m "init: <name> wiki" -- .
 ```
 
 ### 9. qmd collection

@@ -42,11 +42,13 @@ env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" collection remove <name>
 ### 5. Remove from filesystem
 If `GIT=true` from the READY line:
 ```bash
-git -C ${VAULT_ROOT} rm -rf "${WIKI_SUBDIR}/<name>/" && git -C ${VAULT_ROOT} commit -m "remove: <name> wiki"
+cd "<ROOT>/.." && git rm -rfq -- "<name>" && rm -rf -- "<name>" && git commit -m "remove: <name> wiki" -- "<name>"
 ```
-Otherwise:
+`rm` deletes what git does not track. If git fails, stop and report it: files that were never committed cannot be recovered.
+
+If `GIT=false`:
 ```bash
-rm -rf "${VAULT_ROOT}/${WIKI_SUBDIR}/<name>/"
+rm -rf -- "<ROOT>"
 ```
 
 ### 6. Confirm

@@ -194,6 +194,7 @@ One-line description.
 *.sqlite-wal
 *.sqlite-shm
 .preflight-ok
+.pdf-toolchain-checked
 ```
 
 ---
