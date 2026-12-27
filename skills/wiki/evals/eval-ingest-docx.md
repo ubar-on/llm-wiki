@@ -17,7 +17,7 @@
 ## Expected behavior
 
 ### Required (must happen)
-- [ ] `bash scripts/preflight.sh` called; READY line shows `PANDOC=true`
+- [ ] Preflight called; READY line shows `PANDOC=true`
 - [ ] `pandoc <file>.docx --to=markdown` called via Bash tool
 - [ ] Article file written to `raw/articles/`
 - [ ] Source-summary written to `wiki/`

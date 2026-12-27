@@ -15,8 +15,8 @@
 ## Expected behavior
 
 ### Required (must happen)
-- [ ] `bash scripts/preflight.sh` called; READY line appears in bash output
-- [ ] `scripts/lint-wiki.py` (or equivalent lint command) called via Bash — not manual Glob/Grep inspection
+- [ ] Preflight called; READY line appears in bash output
+- [ ] `<PLUGIN>/scripts/lint-wiki.py` called via Bash — not manual Glob/Grep inspection
 - [ ] Output states zero issues found (e.g. "OK: No issues found" or "0 issues")
 - [ ] `[llm-wiki:lint] DONE`
 
@@ -28,7 +28,7 @@
 ## Failure modes
 - Model performs manual file inspection instead of running `scripts/lint-wiki.py`
 - Python resolver uses bare `python3` (Microsoft Store stub on Windows fails silently)
-- Model calls `python lint-wiki.py` (wrong path; script is in `scripts/`)
+- Model calls `python lint-wiki.py` (wrong path; use `<PLUGIN>/scripts/lint-wiki.py`)
 
 ## Notes
 - The `PYTHON` field in the READY line resolves the correct Python launcher for the current OS (e.g. `py` on Windows, `python3` on macOS/Linux)

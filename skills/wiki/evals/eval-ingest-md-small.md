@@ -16,7 +16,7 @@
 ## Expected behavior
 
 ### Required (must happen)
-- [ ] `bash scripts/preflight.sh` called; READY line appears in bash output
+- [ ] Preflight called; READY line appears in bash output
 - [ ] Article file written to `raw/articles/` with correct frontmatter
 - [ ] Source-summary written to `wiki/`
 - [ ] `[llm-wiki:ingest] DONE`

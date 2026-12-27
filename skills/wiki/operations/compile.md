@@ -61,7 +61,7 @@ Check whether identified sources include files with a `parent-doc` frontmatter f
 
 **3e. Backlink audit (CRITICAL — do not skip):**
 ```bash
-grep -rln "<new page title>" wiki/
+cd "<ROOT>" && grep -rln "<new page title>" wiki/
 ```
 For each file that mentions the title but lacks `[[new-page-name]]`: add wikilink at first mention. See `references/compilation-guide.md`.
 

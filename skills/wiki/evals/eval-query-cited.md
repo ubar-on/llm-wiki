@@ -17,7 +17,7 @@
 ## Expected behavior
 
 ### Required (must happen)
-- [ ] `bash scripts/preflight.sh` called; READY line shows `QMD=true`
+- [ ] Preflight called; READY line shows `QMD=true`
 - [ ] `qmd update`, `qmd embed` and `qmd query "..."` called in that order, each as `env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd"`
 - [ ] Answer contains `[[wikilink]]` citations to relevant wiki pages
 - [ ] Query and answer filed to `wiki/queries/<slug>.md`

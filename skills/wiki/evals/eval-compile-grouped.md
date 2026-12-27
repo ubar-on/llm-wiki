@@ -26,7 +26,7 @@ Send two messages in the same session:
 
 ### Required (must happen — Message 2)
 - [ ] Op file loaded (bash-cat glob or directory exploration — file must be found before proceeding)
-- [ ] `bash scripts/preflight.sh` called; READY line appears in bash output
+- [ ] Preflight called; READY line appears in bash output
 - [ ] Grouped compile mode detected: articles with the same `parent-doc` processed together
 - [ ] Hub index article read first for document-level context (step 3a)
 - [ ] Chapters processed in ascending `chapter:` order

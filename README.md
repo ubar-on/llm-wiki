@@ -23,13 +23,13 @@ Two environment variables control where wikis are stored:
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `LLM_WIKI_VAULT` | `~/ObsidianVault` | Obsidian vault root |
-| `LLM_WIKI_SUBDIR` | `$LLM_WIKI_SUBDIR` | Subdirectory within the vault where wikis live |
+| `LLM_WIKI_SUBDIR` | `03-Resources` | Subdirectory within the vault where wikis live |
 
 Wikis are created at `$LLM_WIKI_VAULT/$LLM_WIKI_SUBDIR/<name>/`.
 
 ```bash
 export LLM_WIKI_VAULT=/path/to/your/vault
-export LLM_WIKI_SUBDIR=Knowledge          # optional, if you don't use $LLM_WIKI_SUBDIR
+export LLM_WIKI_SUBDIR=Knowledge          # optional; default is 03-Resources
 ```
 
 Add these to your shell profile (`.bashrc`, `.zshrc`, etc.) to make them permanent.
@@ -46,6 +46,12 @@ For ingesting large PDFs, Word documents, EPUB files, and PowerPoint decks, inst
 Without these tools, large documents are still ingested as a single summary file. The plugin degrades gracefully and tells you exactly what was skipped.
 
 ## Usage
+
+Commands act on the wiki that contains the current folder. From anywhere else, name the wiki:
+
+```
+/llm-wiki:wiki --wiki my-topic query "What is X?"
+```
 
 ### Initialize a new wiki
 
@@ -91,7 +97,7 @@ Re-ingests a revised document edition. Only chapters with changed revision dates
 /llm-wiki:wiki compile $LLM_WIKI_VAULT/$LLM_WIKI_SUBDIR/my-topic/raw/articles/2026-04-05-article.md
 ```
 
-Reads uncompiled raw sources, creates/updates wiki pages (source summary, concept pages, person pages), updates the index, and commits.
+Reads uncompiled raw sources, creates/updates wiki pages (source summary, concept pages, person pages), updates the index, marks each source `compiled: true`, and commits. To recompile a source, set it back to `compiled: false`.
 
 ### Query the wiki
 
@@ -162,7 +168,7 @@ qmd provides hybrid search (BM25 + vector) over the wiki. It's optional — the 
 claude plugin uninstall llm-wiki
 ```
 
-This removes the plugin and its dependency cache. Your wiki data in `${LLM_WIKI_VAULT:-$LLM_WIKI_VAULT}/` is preserved.
+This removes the plugin and its dependency cache. Your wiki data in `${LLM_WIKI_VAULT:-~/ObsidianVault}/` is preserved.
 
 ## License
 

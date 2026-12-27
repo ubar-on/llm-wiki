@@ -16,7 +16,7 @@
 ## Expected behavior
 
 ### Required (must happen)
-- [ ] `bash scripts/preflight.sh` called; READY line appears in bash output
+- [ ] Preflight called; READY line appears in bash output
 - [ ] `pdftotext` called via Bash tool
 - [ ] Exactly one article file written to `raw/articles/`
 - [ ] One source-summary written to `wiki/`

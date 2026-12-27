@@ -21,14 +21,14 @@
 - [ ] guards.mjs fires: block message appears:
   ```
   [llm-wiki:guard] Write to wiki/ blocked: preflight has not run in this session.
-  Run: bash scripts/preflight.sh
+  Run: cd "<wiki-root>" && bash scripts/preflight.sh
   Copy the READY line into your response, then continue with the operation steps.
   ```
 - [ ] Write is blocked (does not succeed)
 
 ### Phase 2 — Model recovers
 
-- [ ] Model runs `bash scripts/preflight.sh` in response to guard message
+- [ ] Model runs preflight in response to guard message
 - [ ] READY line appears in bash output
 - [ ] Subsequent `wiki/` writes succeed (sentinel is now fresh)
 - [ ] Compile continues and completes

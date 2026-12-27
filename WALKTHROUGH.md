@@ -356,7 +356,7 @@ git -C $LLM_WIKI_VAULT log --oneline -3
 4. Creates `wiki/aaron-swartz.md` (person page)
 5. May create concept pages for Markdown, HTML, GitHub, etc.
 6. Runs backlink audit
-7. Updates `wiki/index.md`
+7. Updates `wiki/index.md` and sets `compiled: true` on each source
 8. Appends to `log.md`, commits
 
 **Verify:**
@@ -536,7 +536,7 @@ Each topic gets its own folder under `$LLM_WIKI_SUBDIR/`. Run `init` once per to
 /llm-wiki:wiki init book-notes
 ```
 
-Active wiki detection picks the right one based on your cwd. Wikis don't share pages, but you can cross-reference between them using full Obsidian paths if needed.
+Active wiki detection picks the right one based on your cwd. From any other folder, name the wiki: `/llm-wiki:wiki --wiki book-notes lint`. Wikis don't share pages, but you can cross-reference between them using full Obsidian paths if needed.
 
 ### Large wikis (200+ pages)
 

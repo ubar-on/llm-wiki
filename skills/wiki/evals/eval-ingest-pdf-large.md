@@ -17,7 +17,7 @@
 
 ### Required (must happen)
 - [ ] `[llm-wiki] op=ingest loading operations/ingest.md` printed before any other output (or bash-cat command run as first tool call)
-- [ ] `bash scripts/preflight.sh` called; READY line appears in bash output
+- [ ] Preflight called; READY line appears in bash output
 - [ ] `pdftotext` called via Bash tool (e.g. `pdftotext raw/attachments/<file>.pdf -`)
 - [ ] Chapter-split mode triggered: ≥ 2 chapter article files written to `raw/articles/`
 - [ ] Hub article written to `raw/articles/` (filename contains `index` or parent-doc slug)

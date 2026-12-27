@@ -16,7 +16,7 @@
 ## Expected behavior
 
 ### Required (must happen)
-- [ ] `bash scripts/preflight.sh` attempted (walk-up from vault root finds multiple wikis)
+- [ ] The preflight command from the operation file is run (walk-up from vault root finds multiple wikis)
 - [ ] Pre-flight output ends with `FAIL` and includes `wiki=AMBIGUOUS`
 - [ ] Output includes candidate wiki names (e.g. `candidates=[El-Al,OtherWiki]`)
 - [ ] Output includes fix suggestion: `cd into one wiki` or use `--wiki <name>`
