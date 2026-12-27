@@ -96,7 +96,7 @@ function main() {
 
   block(
     '[llm-wiki:guard] Write to wiki/ blocked: preflight has not run in this session.',
-    'Run: bash scripts/preflight.sh',
+    `Run: cd "${root}" && bash scripts/preflight.sh`,
     'Copy the READY line into your response, then continue with the operation steps.',
   );
 }

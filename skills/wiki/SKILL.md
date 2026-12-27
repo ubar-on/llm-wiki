@@ -57,13 +57,19 @@ Follow the instructions printed by the command.
 **Step 0 — Run preflight:**
 
 ```bash
-bash scripts/preflight.sh
+bash "$(ls -d ~/.claude/plugins/cache/llm-wiki/llm-wiki/*/scripts/preflight.sh 2>/dev/null | sort -V | tail -1)"
 ```
+| Case | Add to the end of the command |
+|------|-------------------------------|
+| User passed `--wiki <name>` | `--wiki <name>` |
+| `init <name>` | `--init <name>` |
+| `remove <name>` | `--wiki <name>` |
+
 Copy the READY line character-for-character into your response — do not paraphrase or summarize. STOP if output ends with `FAIL`.
 
 Expected format:
 ```
-[llm-wiki:preflight] cwd=<path> wiki=<name> resolved=walked-up(<N>) OS=<os> SKILL_VERSION=<ver> DATA=<data-path> TIER=<N> PDFTOTEXT=<bool> PDFIMAGES=<bool> PDFTOPPM=<bool> POPPLER_PARTIAL=<bool> PANDOC=<bool> PYTHON=<cmd> QMD=<bool> MARP=<bool> GIT=<bool> MODE=ready READY
+[llm-wiki:preflight] cwd=<path> wiki=<name> ROOT="<wiki-path>" PLUGIN="<plugin-path>" resolved=<walked-up(N)|named|init> OS=<os> SKILL_VERSION=<ver> DATA=<data-path> TIER=<N> PDFTOTEXT=<bool> PDFIMAGES=<bool> PDFTOPPM=<bool> POPPLER_PARTIAL=<bool> PANDOC=<bool> PYTHON=<cmd> QMD=<bool> MARP=<bool> GIT=<bool> MODE=ready READY
 ```
 
 After the READY line, define:
@@ -72,28 +78,31 @@ QMD="env -u BUN_INSTALL <DATA>/node_modules/.bin/qmd"
 MARP="<DATA>/node_modules/.bin/marp"
 ```
 
-> ⚠️ **If `scripts/preflight.sh` is not found:** do not improvise. Report: "`scripts/preflight.sh` not found — add the wrapper manually (see `operations/init.md` step 2a) and retry."
+> ⚠️ **If `preflight.sh` is not found:** do not improvise. Report: "llm-wiki is not installed in the plugin cache — run `claude plugin install llm-wiki@llm-wiki`, restart, and retry."
 
 ---
 
 ## Active Wiki Detection
 
-Walk up from `cwd` looking for a directory containing **both** `CLAUDE.md` and `wiki/`.
+Preflight resolves the wiki. Do not repeat its search by hand:
 
-1. Check `cwd`. If both found → that is the active wiki root. Read `CLAUDE.md`.
-2. If not found → move to parent. Repeat until filesystem root.
-3. If no wiki found: list available wikis — `ls -d ${VAULT_ROOT}/${WIKI_SUBDIR}/*/wiki 2>/dev/null` — and prompt the user.
+1. `--wiki <name>` → that wiki in the vault, from any folder.
+2. Otherwise → the nearest folder at or above `cwd` with both `CLAUDE.md` and `wiki/`.
+3. No match → FAIL, with the available wikis listed as `candidates=`. Ask the user which one.
+
+The vault is `${LLM_WIKI_VAULT:-$HOME/ObsidianVault}/${LLM_WIKI_SUBDIR:-03-Resources}`.
 
 ---
 
-## Vault Root
+## Paths
 
-```bash
-VAULT_ROOT="${LLM_WIKI_VAULT:-$HOME/ObsidianVault}"
-WIKI_SUBDIR="${LLM_WIKI_SUBDIR:-03-Resources}"
-```
+`cwd` may be outside the wiki, and may be inside a different one. `ROOT` is the active wiki.
 
-Resolve both at the start of each command.
+- Relative paths in the operation files (`raw/…`, `wiki/…`, `log.md`, `outputs/…`) are inside `ROOT`.
+- **Bash:** start every command that uses one with `cd "<ROOT>" && `. A `cd` may not carry over to the next call.
+- **Read / Write / Edit / Grep / Glob:** use the absolute path, `<ROOT>/…`.
+- **Paths the user typed** are relative to the user's `cwd`; if not found there, try `ROOT`.
+- Keep the quotes: paths may contain spaces.
 
 ---
 

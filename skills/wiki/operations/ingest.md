@@ -9,8 +9,11 @@ Syntax: `/llm-wiki:wiki ingest <path|url>`
 ## Step 0 — Pre-flight (MANDATORY)
 
 ```bash
-bash scripts/preflight.sh
+bash "$(ls -d ~/.claude/plugins/cache/llm-wiki/llm-wiki/*/scripts/preflight.sh 2>/dev/null | sort -V | tail -1)"
 ```
+If the user passed `--wiki <name>`, add `--wiki <name>` to the end of the command.
+All relative paths below are inside `ROOT` — see SKILL.md § Paths.
+
 Copy the READY line character-for-character into your response — do not paraphrase or summarize. Define `QMD`/`MARP` from `DATA=`. Read `HAS_PDFTOTEXT`, `HAS_PDFIMAGES`, `HAS_PDFTOPPM`, `HAS_PANDOC`, `PYTHON`, `TIER` from the READY line — no separate toolchain detection needed.
 
 ---
@@ -18,11 +21,11 @@ Copy the READY line character-for-character into your response — do not paraph
 ## Steps
 
 ### 1. Detect active wiki
-Walk up from `cwd`. Read `CLAUDE.md`.
+Use `ROOT` from the READY line. Read `<ROOT>/CLAUDE.md`.
 
 ### 2. Acquire source
 - **URL:** use WebFetch tool to retrieve content.
-- **File path already in `raw/`:** skip to step 3 (source already saved).
+- **File path already in `<ROOT>/raw/`:** skip to step 3 (source already saved).
 - **Other file path:** read the file directly.
 
 ### 2b. Detect format and size threshold

@@ -9,8 +9,11 @@ Syntax: `/llm-wiki:wiki lint`
 ## Step 0 — Pre-flight (MANDATORY)
 
 ```bash
-bash scripts/preflight.sh
+bash "$(ls -d ~/.claude/plugins/cache/llm-wiki/llm-wiki/*/scripts/preflight.sh 2>/dev/null | sort -V | tail -1)"
 ```
+If the user passed `--wiki <name>`, add `--wiki <name>` to the end of the command.
+All relative paths below are inside `ROOT` — see SKILL.md § Paths.
+
 Copy the READY line character-for-character into your response — do not paraphrase or summarize. Define `QMD`/`MARP` from `DATA=`. Read `PYTHON=<cmd>` from READY line.
 
 ---
@@ -24,10 +27,10 @@ Build a link graph: for each `[[wikilink]]` on each page, record the edge (sourc
 
 > ⚠️ **DO NOT use bare `python3` or bare `python`. Use the `PYTHON` value from the READY line.**
 > **Why:** On Windows, `python3` is a Microsoft Store stub that silently exits with code 49. Bare `python` may be Python 2 on older systems.
-> **Instead:** Use `${PYTHON}` (the `PYTHON=` value from the READY line, e.g. `py` on Windows).
+> **Instead:** Use `<PYTHON>` (the `PYTHON=` value from the READY line, e.g. `py` on Windows).
 
 ```bash
-"${PYTHON}" "scripts/lint-wiki.py" "<wiki-root>/wiki/"
+<PYTHON> "<PLUGIN>/scripts/lint-wiki.py" "<ROOT>/wiki"
 ```
 
 `[llm-wiki:lint] step=2 SCRIPT_RAN=<bool>`

@@ -6,9 +6,9 @@ These apply to every operation. Per-operation anti-patterns live inline in each 
 
 ## DO NOT skip Pre-flight Setup
 
-**Why it fails:** `scripts/preflight.sh` resolves plugin paths, detects the active wiki, sets capability flags, and prints the READY line you must reproduce. Without it, downstream steps reference unset variables and silently produce wrong results.
+**Why it fails:** `preflight.sh` resolves plugin paths, detects the active wiki, sets capability flags, and prints the READY line you must reproduce. Without it, downstream steps reference unset variables and silently produce wrong results.
 
-**Instead:** `bash scripts/preflight.sh` — reproduce the READY line verbatim, then proceed. If the line ends with `FAIL`, stop and report it to the user.
+**Instead:** Run the preflight command from SKILL.md § Pre-flight — reproduce the READY line verbatim, then proceed. If the line ends with `FAIL`, stop and report it to the user.
 
 ---
 

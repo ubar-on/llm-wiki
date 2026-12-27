@@ -9,8 +9,11 @@ Syntax: `/llm-wiki:wiki query "<question>"`
 ## Step 0 — Pre-flight (MANDATORY)
 
 ```bash
-bash scripts/preflight.sh
+bash "$(ls -d ~/.claude/plugins/cache/llm-wiki/llm-wiki/*/scripts/preflight.sh 2>/dev/null | sort -V | tail -1)"
 ```
+If the user passed `--wiki <name>`, add `--wiki <name>` to the end of the command.
+All relative paths below are inside `ROOT` — see SKILL.md § Paths.
+
 Copy the READY line character-for-character into your response — do not paraphrase or summarize. Define `QMD`/`MARP` from `DATA=`. Read `QMD=<bool>` as `QMD_AVAILABLE`.
 
 ---
@@ -18,7 +21,7 @@ Copy the READY line character-for-character into your response — do not paraph
 ## Steps
 
 ### 1. Detect active wiki
-Walk up from `cwd`. Read `CLAUDE.md`.
+Use `ROOT` from the READY line. Read `<ROOT>/CLAUDE.md`.
 
 ### 2. Find relevant pages
 

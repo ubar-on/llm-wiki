@@ -11,8 +11,11 @@ Syntax: `/llm-wiki:wiki compile [<path>]`
 ## Step 0 — Pre-flight (MANDATORY)
 
 ```bash
-bash scripts/preflight.sh
+bash "$(ls -d ~/.claude/plugins/cache/llm-wiki/llm-wiki/*/scripts/preflight.sh 2>/dev/null | sort -V | tail -1)"
 ```
+If the user passed `--wiki <name>`, add `--wiki <name>` to the end of the command.
+All relative paths below are inside `ROOT` — see SKILL.md § Paths.
+
 Copy the READY line character-for-character into your response — do not paraphrase or summarize. STOP if output ends with `FAIL`.
 
 After reproducing the READY line, define:
@@ -27,7 +30,7 @@ where `<DATA>` is the `DATA=` value from the READY line. Read `QMD=<bool>` as `Q
 ## Steps
 
 ### 1. Detect active wiki
-Walk up from `cwd` to find a directory with both `CLAUDE.md` and `wiki/`. Read `CLAUDE.md` for schema.
+Use `ROOT` from the READY line. Read `<ROOT>/CLAUDE.md` for the schema.
 
 ### 2. Identify sources to compile
 

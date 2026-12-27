@@ -9,8 +9,10 @@ Syntax: `/llm-wiki:wiki remove <name>`
 ## Step 0 — Pre-flight (MANDATORY)
 
 ```bash
-bash scripts/preflight.sh
+bash "$(ls -d ~/.claude/plugins/cache/llm-wiki/llm-wiki/*/scripts/preflight.sh 2>/dev/null | sort -V | tail -1)" --wiki <name>
 ```
+All relative paths below are inside `ROOT` — see SKILL.md § Paths.
+
 Copy the READY line character-for-character into your response — do not paraphrase or summarize. Read `QMD=<bool>` as `QMD_AVAILABLE`.
 
 ---
@@ -18,10 +20,10 @@ Copy the READY line character-for-character into your response — do not paraph
 ## Steps
 
 ### 1. Resolve wiki path
-`${VAULT_ROOT}/${WIKI_SUBDIR}/<name>/`
+`ROOT` from the READY line. Check that its last folder is `<name>`; if not, stop.
 
 ### 2. Verify it exists
-If not, abort: "Wiki '<name>' does not exist."
+Preflight fails with `wiki=NOT_FOUND` if it does not. Abort: "Wiki '<name>' does not exist."
 
 ### 3. Confirm with user
 List directory contents and ask:
