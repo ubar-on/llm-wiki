@@ -14,7 +14,7 @@ bash "$(ls -d ~/.claude/plugins/cache/llm-wiki/llm-wiki/*/scripts/preflight.sh 2
 If the user passed `--wiki <name>`, add `--wiki <name>` to the end of the command.
 All relative paths below are inside `ROOT` — see SKILL.md § Paths.
 
-Copy the READY line character-for-character into your response — do not paraphrase or summarize. Define `QMD`/`MARP` from `DATA=`. Read `PYTHON=<cmd>` from READY line.
+Copy the READY line character-for-character into your response — do not paraphrase or summarize. Read `PYTHON=<cmd>` from READY line.
 
 ---
 

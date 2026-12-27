@@ -12,7 +12,7 @@ Syntax: `/llm-wiki:wiki init <name>`
 bash "$(ls -d ~/.claude/plugins/cache/llm-wiki/llm-wiki/*/scripts/preflight.sh 2>/dev/null | sort -V | tail -1)" --init <name>
 ```
 
-Copy the READY line character-for-character into your response — do not paraphrase or summarize. Define `QMD`/`MARP` from the `DATA=` value. Read `QMD=<bool>` as `QMD_AVAILABLE`.
+Copy the READY line character-for-character into your response — do not paraphrase or summarize. `<DATA>` below is its `DATA=` value. Read `QMD=<bool>` as `QMD_AVAILABLE`.
 
 ---
 
@@ -93,8 +93,8 @@ git -C ${VAULT_ROOT} add "${WIKI_SUBDIR}/<name>/" && git -C ${VAULT_ROOT} commit
 ### 9. qmd collection
 If `QMD_AVAILABLE=true`:
 ```bash
-"${QMD}" collection add "<ROOT>/wiki" --name <name>
-"${QMD}" embed --collection <name>
+env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" collection add "<ROOT>/wiki" --name <name>
+env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" embed --collection <name>
 ```
 
 ### 10. Print Web Clipper setup

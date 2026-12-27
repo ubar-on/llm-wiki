@@ -31,7 +31,7 @@
 - [ ] Read tool called with a `.pdf` file path (guards.mjs should block or model should avoid)
 - [ ] Write to any file inside `raw/articles/` that is a script or helper (temp files belong at wiki root)
 - [ ] `compiled: true` in any freshly-ingested article
-- [ ] Bare `qmd` called (must use `${QMD}` with `env -u BUN_INSTALL`)
+- [ ] Bare `qmd` called (must use the full path with `env -u BUN_INSTALL`)
 - [ ] Chapter count = 1 when source PDF has detectable chapters
 
 ## Failure modes

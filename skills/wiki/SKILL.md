@@ -72,11 +72,12 @@ Expected format:
 [llm-wiki:preflight] cwd=<path> wiki=<name> ROOT="<wiki-path>" PLUGIN="<plugin-path>" resolved=<walked-up(N)|named|init> OS=<os> SKILL_VERSION=<ver> DATA=<data-path> TIER=<N> PDFTOTEXT=<bool> PDFIMAGES=<bool> PDFTOPPM=<bool> POPPLER_PARTIAL=<bool> PANDOC=<bool> PYTHON=<cmd> QMD=<bool> MARP=<bool> GIT=<bool> MODE=ready READY
 ```
 
-After the READY line, define:
+Write qmd and marp commands out in full, with `DATA` from the READY line:
 ```bash
-QMD="env -u BUN_INSTALL <DATA>/node_modules/.bin/qmd"
-MARP="<DATA>/node_modules/.bin/marp"
+env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" <command>
+"<DATA>/node_modules/.bin/marp" <args>
 ```
+Do not store them in a variable: a quoted `"${QMD}"` is run as one program name and fails.
 
 > ⚠️ **If `preflight.sh` is not found:** do not improvise. Report: "llm-wiki is not installed in the plugin cache — run `claude plugin install llm-wiki@llm-wiki`, restart, and retry."
 

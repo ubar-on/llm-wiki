@@ -18,12 +18,7 @@ All relative paths below are inside `ROOT` — see SKILL.md § Paths.
 
 Copy the READY line character-for-character into your response — do not paraphrase or summarize. STOP if output ends with `FAIL`.
 
-After reproducing the READY line, define:
-```bash
-QMD="env -u BUN_INSTALL <DATA>/node_modules/.bin/qmd"
-MARP="<DATA>/node_modules/.bin/marp"
-```
-where `<DATA>` is the `DATA=` value from the READY line. Read `QMD=<bool>` as `QMD_AVAILABLE`.
+`<DATA>` below is the `DATA=` value from the READY line. Read `QMD=<bool>` as `QMD_AVAILABLE`.
 
 ---
 
@@ -95,10 +90,11 @@ git -C ${VAULT_ROOT} add "${WIKI_SUBDIR}/<wiki-name>/" && git -C ${VAULT_ROOT} c
 
 > ⚠️ **DO NOT skip embed when `QMD_AVAILABLE=true`. DO NOT use bare `qmd`.**
 > **Why:** Skipping leaves the semantic index stale — subsequent queries return outdated results. Bare `qmd` may run under Bun (if `BUN_INSTALL` is set), which cannot load `sqlite-vec`.
-> **Instead:** Always use `${QMD}` as defined in Step 0. This step is mandatory when `QMD_AVAILABLE=true`.
+> **Instead:** Run the commands exactly as below when `QMD_AVAILABLE=true`. `update` finds new and changed pages; `embed` only processes what `update` found.
 
 ```bash
-"${QMD}" embed --collection <name>
+env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" update
+env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" embed --collection <name>
 ```
 
 `[llm-wiki:compile] DONE`

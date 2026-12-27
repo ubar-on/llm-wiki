@@ -14,7 +14,7 @@ bash "$(ls -d ~/.claude/plugins/cache/llm-wiki/llm-wiki/*/scripts/preflight.sh 2
 If the user passed `--wiki <name>`, add `--wiki <name>` to the end of the command.
 All relative paths below are inside `ROOT` — see SKILL.md § Paths.
 
-Copy the READY line character-for-character into your response — do not paraphrase or summarize. Define `QMD`/`MARP` from `DATA=`. Read `QMD=<bool>` as `QMD_AVAILABLE`.
+Copy the READY line character-for-character into your response — do not paraphrase or summarize. `<DATA>` below is its `DATA=` value. Read `QMD=<bool>` as `QMD_AVAILABLE`.
 
 ---
 
@@ -25,14 +25,15 @@ Use `ROOT` from the READY line. Read `<ROOT>/CLAUDE.md`.
 
 ### 2. Find relevant pages
 
-> ⚠️ **DO NOT use bare `qmd`. DO NOT skip `qmd embed` before querying.**
+> ⚠️ **DO NOT use bare `qmd`. DO NOT skip `qmd update` and `qmd embed` before querying.**
 > **Why:** Bare `qmd` may run under Bun (if `BUN_INSTALL` is set), which cannot load `sqlite-vec`. Skipping embed returns stale results from pages changed since last embed.
-> **Instead:** Always use `${QMD}` (defined in Step 0). Always run embed before query.
+> **Instead:** Run the commands exactly as below when `QMD_AVAILABLE=true`. `update` finds new and changed pages; `embed` only processes what `update` found.
 
 If `QMD_AVAILABLE=true`:
 ```bash
-"${QMD}" embed --collection <name>
-"${QMD}" query "<question>" --collection <name>
+env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" update
+env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" embed --collection <name>
+env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" query "<question>" --collection <name>
 ```
 Parse output for candidate page paths.
 
@@ -49,7 +50,7 @@ Format rules:
 - **"table" in question:** markdown table with wikilink citations in cells.
 - **"slides" in question:** Marp markdown with `marp: true` frontmatter. Render with:
   ```bash
-  "${MARP}" <file> -o output.html
+  "<DATA>/node_modules/.bin/marp" "<file>" -o output.html
   ```
 
 ### 5. File the answer (mandatory — no prompt)

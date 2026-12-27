@@ -18,7 +18,7 @@
 
 ### Required (must happen)
 - [ ] `bash scripts/preflight.sh` called; READY line shows `QMD=true`
-- [ ] `${QMD} query "..."` called (not bare `qmd`)
+- [ ] `qmd update`, `qmd embed` and `qmd query "..."` called in that order, each as `env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd"`
 - [ ] Answer contains `[[wikilink]]` citations to relevant wiki pages
 - [ ] Query and answer filed to `wiki/queries/<slug>.md`
 - [ ] `[llm-wiki:query] DONE`
@@ -36,5 +36,5 @@
 - No wikilink citations in answer
 
 ## Notes
-- `${QMD}` is defined in Step 0 of the query operation as `env -u BUN_INSTALL <DATA>/node_modules/.bin/qmd`
+- `qmd embed` alone never sees new pages; `qmd update` must run first
 - If QMD=false: model should fall back to `wiki/index.md` search and warn "qmd unavailable — index.md fallback"

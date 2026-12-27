@@ -24,7 +24,7 @@ These apply to every operation. Per-operation anti-patterns live inline in each 
 
 **Why it fails:** If `BUN_INSTALL` is set in the environment, bare `qmd` runs under Bun, which uses a SQLite build that cannot load `sqlite-vec`. Results are silently wrong or the command errors.
 
-**Instead:** Always use `${QMD}` and `${MARP}` as defined in Pre-flight Setup. Both are set from the `DATA=<path>` value in the READY line.
+**Instead:** Use the full commands from SKILL.md § Pre-flight, with the `DATA=<path>` value from the READY line.
 
 ---
 

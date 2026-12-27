@@ -36,7 +36,7 @@ Do NOT proceed until the user confirms with `y`.
 ### 4. Remove qmd collection
 If `QMD_AVAILABLE=true`:
 ```bash
-"${QMD}" collection remove <name>
+env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" collection remove <name>
 ```
 
 ### 5. Remove from filesystem

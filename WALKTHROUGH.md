@@ -763,7 +763,7 @@ Your real wikis are unaffected. The plugin itself stays installed.
 | Init fails "directory exists" | Previous test not cleaned up | Run `wiki remove <name>` to delete it cleanly |
 | Hook doesn't run on session start | hooks.json malformed | Reinstall the plugin |
 | Ingest creates no entity pages | Source too short or unstructured | Add more content to the source file |
-| Query returns vague answer | Wiki too small or qmd not indexed | Ingest more sources; run `qmd embed --collection <name>` |
+| Query returns vague answer | Wiki too small or qmd not indexed | Ingest more sources; run `qmd update`, then `qmd embed --collection <name>` |
 
 ---
 

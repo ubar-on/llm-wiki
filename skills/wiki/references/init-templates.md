@@ -78,7 +78,7 @@ One-paragraph summary.
 
 ## Slides
 To export as a Marp slide deck, add `marp: true` to frontmatter and run:
-  "${MARP}" wiki/<filename>.md -o output.html
+  marp wiki/<filename>.md -o output.html
 
 ### query-output.md
 ---
