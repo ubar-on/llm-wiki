@@ -128,12 +128,13 @@ Keep entries under 80 chars. Update after every ingest.
 Ingest does NOT create wiki pages. Use compile for that.
 
 ## Compile Rules
-1. Identify uncompiled raw sources (no matching source-summary in wiki/)
+1. Identify uncompiled raw sources (`compiled: false` in raw/articles/, except archive/)
 2. For each source: write source-summary, extract entities, create/update pages
 3. Backlink audit: grep existing pages for mentions of new titles
 4. Update wiki/index.md
-5. Append to log.md
-6. Commit
+5. Set `compiled: true` on the source
+6. Append to log.md
+7. Commit
 One source typically touches 5-15 pages. This is normal.
 
 ## Query Rules

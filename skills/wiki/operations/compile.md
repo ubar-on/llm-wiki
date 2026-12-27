@@ -30,10 +30,14 @@ Use `ROOT` from the READY line. Read `<ROOT>/CLAUDE.md` for the schema.
 ### 2. Identify sources to compile
 
 ```bash
-grep -rl --include="*.md" "compiled: false" raw/articles/
+cd "<ROOT>" && grep -rl --include="*.md" --exclude-dir=archive "^compiled: false" raw/articles/
 ```
 
-For each `.md` file found: check if a corresponding source-summary page exists in `wiki/` (match by slug or title). Compile any without a match.
+Compile every file found. With `<path>`: compile that file, whatever its flag says.
+
+> ⚠️ **DO NOT skip a source because its wiki page already exists.**
+> **Why:** The `compiled:` flag is the only record of what is done. A revised source has `compiled: false` *and* an existing page.
+> **Instead:** Update the existing page (step 3c). This overrides older `CLAUDE.md` schemas that say "no matching source-summary" or "never edit" `raw/articles/`.
 
 If nothing to compile: print "All sources already compiled. Nothing to do." and stop.
 
@@ -48,7 +52,7 @@ Check whether identified sources include files with a `parent-doc` frontmatter f
 
 **3b. Read the raw source content.**
 
-**3c. Write source-summary page** to `wiki/` using the `source-summary` template from `CLAUDE.md`. Filename: `<slug>.md`. See `references/frontmatter-schemas.md`.
+**3c. Write source-summary page** to `wiki/` using the `source-summary` template from `CLAUDE.md`. Filename: `<slug>.md`. See `references/frontmatter-schemas.md`. If the page exists, update it: replace facts the source has revised, and keep content from other sources. If nothing changed, leave it.
 
 **3d. Entity extraction:** For each mentioned entity (person, concept, event):
 - Existing page → update with new information, preserve existing content.
@@ -61,16 +65,24 @@ grep -rln "<new page title>" wiki/
 ```
 For each file that mentions the title but lacks `[[new-page-name]]`: add wikilink at first mention. See `references/compilation-guide.md`.
 
+**3f. Finish the source (CRITICAL — do not skip):**
+1. Add its entries to `wiki/index.md` (format in step 4).
+2. Then edit the frontmatter of the raw article: `compiled: false` → `compiled: true`.
+
+Do this for each source before starting the next, so an interrupted compile resumes where it stopped. In a grouped set, leave the hub article at `compiled: false` until step 3c (grouped) is done.
+
 `[llm-wiki:compile] step=3 SOURCE=<slug> PAGES_CREATED=<N> PAGES_UPDATED=<N>`
 
 ### 3b (grouped). Cross-chapter entity merge
 After all chapters in a group: grep all wiki pages for plain-text mentions of each entity created during this group's compile. Add `[[wikilinks]]` at first mention in any page that references the entity without a link.
 
 ### 3c (grouped). Write hub wiki page
-Create (or update) `wiki/<parent-doc>.md` as a concept page listing all chapter wiki pages and source-summary pages from this group.
+Create (or update) `wiki/<parent-doc>.md` as a concept page listing all chapter wiki pages and source-summary pages from this group. Then set `compiled: true` on the hub article.
+
+If the hub article is the only uncompiled file of its group, an earlier run stopped here: do steps 3b and 3c (grouped) for the whole group.
 
 ### 4. Update `wiki/index.md`
-Add new/updated entries under the appropriate domain heading.
+Check that every new or updated page has an entry under the appropriate domain heading.
 Format: `- [[page-name]] -- description (YYYY-MM-DD)`. Keep entries under 80 chars.
 
 ### 5. Append to `log.md`
