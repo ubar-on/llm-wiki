@@ -107,7 +107,7 @@ Searches the wiki (via qmd if available, otherwise index.md), reads relevant pag
 /llm-wiki:wiki lint
 ```
 
-Checks for dead links, orphan pages, missing sections, contradictions, stale pages, and index drift. Auto-fixes what it can.
+Checks for dead links, missing images, orphan pages, missing sections, contradictions, stale pages, and index drift. Fixes what it safely can, and asks before creating pages for dead links.
 
 ### Remove a wiki
 

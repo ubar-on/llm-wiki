@@ -434,9 +434,10 @@ Answers are automatically filed to `wiki/queries/<slug>.md`. Then the plugin off
 
 1. Reads all files in `wiki/`
 2. Builds a link graph from all `[[wikilinks]]`
-3. Runs the lint script if available, otherwise checks manually
+3. Runs the lint script
 4. Reports and fixes:
-   - **Dead links**: creates stub pages for `[[wikilinks]]` pointing to nonexistent files
+   - **Dead links**: lists `[[wikilinks]]` pointing to nonexistent pages, and asks before creating any
+   - **Missing files**: lists embedded images and documents that are not in the wiki
    - **Orphan pages**: lists pages with no inbound links, suggests where to add links
    - **Missing sections**: adds empty `## Counter-Arguments and Gaps` sections
    - **Contradictions**: lists pages with `[!WARNING]` markers

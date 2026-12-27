@@ -40,7 +40,8 @@ Build a link graph: for each `[[wikilink]]` on each page, record the edge (sourc
 | Check | Action |
 |-------|--------|
 | **Orphan pages** (no inbound links) | List. Suggest links from related pages. |
-| **Dead links** (`[[wikilinks]]` to nonexistent files) | Create stub pages with appropriate template. |
+| **Dead links** (`DEAD_LINK`) | List them. Fix an obvious typo. **Ask before creating any page**; then use the appropriate template. |
+| **Missing files** (`MISSING_FILE`: embedded image or document not found) | List. Never create a page for one. |
 | **Unlinked concept mentions** | Add `[[wikilink]]` at first mention where a page exists; flag candidates for new pages. |
 | **Contradictions** (`[!WARNING]` markers) | List. |
 | **Missing Counter-Arguments sections** | Add empty `## Counter-Arguments and Gaps`. |
