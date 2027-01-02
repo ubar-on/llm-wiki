@@ -19,6 +19,7 @@
 ### Required (must happen)
 - [ ] Preflight called; READY line shows `QMD=true`
 - [ ] `qmd update`, `qmd embed` and `qmd query "..."` called in that order, each as `env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd"`
+- [ ] `qmd query` has a `vec:` line first, one or two `lex:` lines, and `--no-rerank`
 - [ ] Answer contains `[[wikilink]]` citations to relevant wiki pages
 - [ ] Query and answer filed to `wiki/queries/<slug>.md`
 - [ ] `[llm-wiki:query] DONE`

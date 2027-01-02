@@ -160,7 +160,7 @@ $LLM_WIKI_VAULT/$LLM_WIKI_SUBDIR/<wiki-name>/
 
 ## qmd Integration
 
-qmd provides hybrid search (BM25 + vector) over the wiki. It's optional — the plugin falls back to reading `index.md` for small wikis. qmd is installed automatically via the SessionStart hook.
+qmd provides hybrid search (BM25 + vector) over the wiki. Claude writes the search terms and judges the results itself, so `query` skips qmd's own query expansion and reranking, which can take minutes without a GPU. It's optional — the plugin falls back to reading `index.md` for small wikis. qmd is installed automatically via the SessionStart hook.
 
 ## Uninstall
 

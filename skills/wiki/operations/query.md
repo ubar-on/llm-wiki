@@ -33,9 +33,18 @@ If `QMD_AVAILABLE=true`:
 ```bash
 env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" update
 env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" embed --collection <name>
-env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" query "<question>" --collection <name>
+env -u BUN_INSTALL "<DATA>/node_modules/.bin/qmd" query "$(cat <<'EOF'
+vec: <question>
+lex: <terms>
+lex: <other terms>
+EOF
+)" --collection <name> --no-rerank -n 10
 ```
-Parse output for candidate page paths.
+- `vec:` finds pages by meaning. Put the user's question here, on one line. Keep it first: the first line counts double. Remove any hyphen that starts a word; qmd rejects it.
+- `lex:` finds pages by exact words; a page must contain all words on the line. Write one or two lines of 1–3 words each, using the terms the wiki itself is likely to use, not the user's phrasing ("tight hips" → `hip flexor stretch`).
+- Keep `--no-rerank` and the typed lines. Without them qmd expands the question and re-reads up to 40 matches with local models. On a computer without a GPU that takes minutes and can exceed the command time limit.
+
+The results are candidates, not a ranking to trust: choose pages by title and snippet. If none fit, search once more with other terms.
 
 If `QMD_AVAILABLE=false` **only**: read `wiki/index.md`, match by title/description. **Do NOT use this fallback when `QMD_AVAILABLE=true`.**
 
